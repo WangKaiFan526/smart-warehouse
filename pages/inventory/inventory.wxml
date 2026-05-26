@@ -1,0 +1,94 @@
+<!-- 库存列表 -->
+<view class="container">
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <text>🔍</text>
+    <input placeholder="搜索设备..." value="{{searchKeyword}}" bindinput="onSearchInput" />
+  </view>
+
+  <!-- 仪表盘卡片 -->
+  <view class="stats-row">
+    <view class="stat-card stat-total">
+      <text class="stat-num">{{stats.total}}</text>
+      <text class="stat-label">总台数</text>
+    </view>
+    <view class="stat-card stat-instock">
+      <text class="stat-num">{{stats.inStock}}</text>
+      <text class="stat-label">在库</text>
+    </view>
+    <view class="stat-card stat-lent">
+      <text class="stat-num">{{stats.lent}}</text>
+      <text class="stat-label">借出</text>
+    </view>
+    <view class="stat-card stat-maintenance">
+      <text class="stat-num">{{stats.maintenance}}</text>
+      <text class="stat-label">检修</text>
+    </view>
+  </view>
+
+  <!-- 预警条 -->
+  <view wx:if="{{stats.lowStock > 0}}" class="warning-bar">
+    <text>⚠️ {{stats.lowStock}} 种设备库存低于安全线</text>
+  </view>
+
+  <!-- 分类标签 -->
+  <scroll-view scroll-x class="filter-tabs">
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="tab-item {{activeCategory === item ? 'tab-active' : ''}}"
+      data-category="{{item}}"
+      bindtap="onTapCategory"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 状态筛选 -->
+  <view class="status-filter">
+    <view class="status-item {{activeStatus === '全部' ? 'status-active' : ''}}" data-status="全部" bindtap="onTapStatus">全部</view>
+    <view class="status-item {{activeStatus === 'in_stock' ? 'status-active' : ''}}" data-status="in_stock" bindtap="onTapStatus">在库</view>
+    <view class="status-item {{activeStatus === 'lent' ? 'status-active' : ''}}" data-status="lent" bindtap="onTapStatus">借出</view>
+    <view class="status-item {{activeStatus === 'maintenance' ? 'status-active' : ''}}" data-status="maintenance" bindtap="onTapStatus">检修</view>
+  </view>
+
+  <!-- 设备列表 -->
+  <view
+    wx:for="{{filteredDevices}}"
+    wx:key="id"
+    class="device-swipe-wrapper {{swipedId === item.id ? 'swiped' : ''}}"
+  >
+    <view
+      class="card device-card"
+      data-id="{{item.id}}"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtap="onTapDevice"
+    >
+      <view class="flex-between">
+        <view class="flex-1">
+          <view class="flex-row">
+            <text class="text-bold text-lg">{{item.name}}</text>
+            <view class="badge {{item.status === 'in_stock' ? 'badge-success' : item.status === 'lent' ? 'badge-warning' : 'badge-danger'}} ml-8">
+              {{item.status === 'in_stock' ? '在库' : item.status === 'lent' ? '借出' : '检修'}}
+            </view>
+          </view>
+          <text class="text-sm text-gray">{{item.model}} | {{item.id}}</text>
+          <view class="mt-4 flex-row">
+            <text class="text-sm text-gray">📍 {{item.location}}</text>
+          </view>
+        </view>
+        <view class="flex-col" style="align-items:flex-end;">
+          <text class="text-sm">库存 <text class="text-bold {{item.inStockQty <= item.safetyStock ? 'text-danger' : 'text-success'}}">{{item.inStockQty}}</text>/{{item.totalQty}}</text>
+          <text class="text-gray">›</text>
+        </view>
+      </view>
+    </view>
+    <view class="device-delete-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onDeleteDevice">删除</view>
+  </view>
+
+  <view wx:if="{{filteredDevices.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无匹配的设备</text>
+  </view>
+
+</view>

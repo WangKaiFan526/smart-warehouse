@@ -1,0 +1,9 @@
+{
+  "name": "export-ledger",
+  "version": "1.0.0",
+  "description": "导出仓库台账 xlsx",
+  "main": "index.js",
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

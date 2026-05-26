@@ -1,0 +1,116 @@
+<!-- 试验方案详情 + 一键出库 -->
+<view class="container">
+
+  <!-- 方案信息头部 -->
+  <view class="card plan-header-card">
+    <view class="flex-between">
+      <text class="plan-name text-xl text-bold">{{plan.name}}</text>
+      <view class="badge {{plan.applicableCondition === '特殊工况' ? 'badge-danger' : 'badge-info'}}">{{plan.applicableCondition}}</view>
+    </view>
+    <view wx:if="{{plan.category}}" class="mt-8">
+      <view class="badge badge-default">{{plan.category}}</view>
+    </view>
+    <view wx:if="{{plan.notes}}" class="plan-notes mt-16">
+      <text class="text-bold">操作注意事项：</text>
+      <text class="text-gray">{{plan.notes}}</text>
+    </view>
+  </view>
+
+  <!-- 库存状态概览 -->
+  <view class="card stock-overview flex-between">
+    <view class="flex-row">
+      <text class="overview-icon">✅</text>
+      <view>
+        <text class="text-success text-bold text-lg">{{healthyCount}}</text>
+        <text class="text-sm text-gray"> 种设备可出库</text>
+      </view>
+    </view>
+    <view class="flex-row">
+      <text class="overview-icon">⚠️</text>
+      <view>
+        <text class="text-danger text-bold text-lg">{{abnormalCount}}</text>
+        <text class="text-sm text-gray"> 种异常</text>
+      </view>
+    </view>
+    <view class="flex-row" bindtap="onToggleAll">
+      <text class="text-sm text-primary">{{selectedDevices.length === allSelectable.length ? '取消全选' : '全选可出库'}}</text>
+    </view>
+  </view>
+
+  <!-- 设备清单 -->
+  <view class="section-title">所需设备清单</view>
+  <view
+    wx:for="{{equipmentChecklist}}"
+    wx:key="deviceId"
+    class="card equipment-item {{item.isAvailable ? '' : 'item-unavailable'}}"
+    data-id="{{item.deviceId}}"
+    bindtap="onToggleDevice"
+  >
+    <view class="flex-row">
+      <!-- 勾选框 -->
+      <view class="checkbox {{item.isSelected ? 'checkbox-checked' : ''}} {{!item.isAvailable ? 'checkbox-disabled' : ''}}">
+        <text wx:if="{{item.isSelected}}">✓</text>
+      </view>
+      <view class="ml-16 flex-1">
+        <text class="text-bold">{{index + 1}}. {{item.deviceName}}</text>
+        <text class="text-sm text-gray ml-8">{{item.model}}</text>
+        <view class="mt-4">
+          <text class="text-sm">数量：<text class="text-bold text-primary">{{item.qty}}</text> 台</text>
+          <text class="text-sm ml-16">库位：{{item.location}}</text>
+        </view>
+        <view class="mt-4">
+          <view class="badge {{item.isAvailable ? 'badge-success' : 'badge-danger'}}">{{item.statusText}}</view>
+          <text wx:if="{{item.note}}" class="text-sm text-warning ml-8">📌 {{item.note}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部出库操作栏 -->
+  <view id="checkoutSection" class="checkout-footer safe-bottom">
+    <view class="footer-info">
+      <text>已选 <text class="text-bold text-primary">{{selectedDevices.length}}</text> 种设备</text>
+      <text wx:if="{{abnormalCount > 0}}" class="text-sm text-danger ml-16">（{{abnormalCount}}种不可出库）</text>
+    </view>
+    <view class="btn-primary footer-btn {{selectedDevices.length === 0 ? 'btn-disabled' : ''}}" bindtap="onOpenCheckoutModal">
+      一键生成出库单
+    </view>
+  </view>
+
+  <!-- 出库确认弹窗 -->
+  <view wx:if="{{showConfirmModal}}" class="modal-mask" bindtap="onCloseModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="text-bold text-lg">确认出库信息</text>
+        <text class="modal-close" bindtap="onCloseModal">✕</text>
+      </view>
+
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">任务名称</text>
+          <input class="form-input" value="{{taskName}}" bindinput="onTaskNameInput" placeholder="请输入任务名称" />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">预计归还日期</text>
+          <picker mode="date" value="{{expectedReturn}}" bindchange="onReturnDateChange">
+            <view class="form-picker">{{expectedReturn || '请选择日期'}}</view>
+          </picker>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">出库设备</text>
+          <view class="selected-list">
+            <text wx:for="{{equipmentChecklist}}" wx:key="deviceId" wx:if="{{item.isSelected}}" class="selected-tag">{{item.deviceName}} ×{{item.qty}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="btn-outline flex-1 mr-16" bindtap="onCloseModal">取消</view>
+        <view class="btn-primary flex-1" bindtap="onConfirmCheckout">确认生成</view>
+      </view>
+    </view>
+  </view>
+
+</view>

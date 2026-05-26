@@ -1,0 +1,70 @@
+<!-- 归还设备 -->
+<view class="container">
+
+  <!-- ============ 单个出库单归还 ============ -->
+  <block wx:if="{{order}}">
+    <view class="card">
+      <text class="text-lg text-bold">{{order.taskName}}</text>
+      <view class="mt-8">
+        <view class="badge {{order.status === 'returned' ? 'badge-success' : 'badge-warning'}}">
+          {{order.status === 'returned' ? '已归还' : order.status === 'partial_return' ? '部分归还' : '已出库'}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section-title">
+      待归还设备 ({{unreturnedItems.length}}/{{order.items.length}})
+    </view>
+
+    <view wx:for="{{unreturnedItems}}" wx:key="deviceId" class="card return-item">
+      <view class="flex-between">
+        <view class="flex-1">
+          <text class="text-bold">{{item.deviceName}}</text>
+          <text class="text-sm text-gray ml-8">{{item.model}} ×{{item.qty}}</text>
+        </view>
+        <view class="badge badge-warning">待归还</view>
+      </view>
+
+      <view class="return-actions mt-16 flex-between">
+        <view class="btn-outline btn-sm" data-id="{{item.deviceId}}" bindtap="onMarkDamage">
+          ⚠️ 标记异常
+        </view>
+        <view class="btn-primary btn-sm" data-id="{{item.deviceId}}" bindtap="onConfirmReturn">
+          确认归还
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{unreturnedItems.length === 0}}" class="card text-center">
+      <text class="text-success text-lg">✅ 所有设备已归还完毕</text>
+      <view class="btn-primary mt-16" bindtap="onGoBack">返回</view>
+    </view>
+  </block>
+
+  <!-- ============ 全部待归还 ============ -->
+  <block wx:elif="{{pendingOrders}}">
+    <view class="section-title">全部待归还出库单</view>
+    <view
+      wx:for="{{pendingOrders}}"
+      wx:key="id"
+      class="card pending-card"
+      data-id="{{item.id}}"
+      bindtap="onTapPendingOrder"
+    >
+      <view class="flex-between">
+        <view class="flex-1">
+          <text class="text-bold">{{item.taskName}}</text>
+          <text class="text-sm text-gray" style="display:block;">{{item.planName}}</text>
+        </view>
+        <view class="badge badge-warning">{{item.unreturnedCount}}台待归还</view>
+      </view>
+      <view class="mt-8 text-sm text-gray">
+        <text>借出人：{{item.applicant}} | 出库时间：{{item.checkoutTime}}</text>
+      </view>
+    </view>
+    <view wx:if="{{pendingOrders.length === 0}}" class="empty-state">
+      <text class="empty-text">没有待归还的设备</text>
+    </view>
+  </block>
+
+</view>

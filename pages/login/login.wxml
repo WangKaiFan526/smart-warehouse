@@ -1,0 +1,31 @@
+<!-- 登录 -->
+<view class="container login-page">
+
+  <!-- Logo + 标题 -->
+  <view class="login-header">
+    <view class="login-logo">🏭</view>
+    <text class="login-title">智慧库房</text>
+    <text class="login-subtitle">电力诊断试验仪器智能管理</text>
+  </view>
+
+  <!-- 自定义登录表单 -->
+  <view class="card login-form-card">
+    <view class="form-item">
+      <text class="form-label">姓名 <text class="text-danger">*</text></text>
+      <input class="form-input" placeholder="请输入姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">单位/部门</text>
+      <input class="form-input" placeholder="如：变电检修中心" value="{{dept}}" bindinput="onDeptInput" />
+    </view>
+    <view class="btn-primary login-submit-btn" bindtap="onCustomLogin">
+      登录
+    </view>
+  </view>
+
+
+  <view class="login-footer">
+    <text class="text-sm text-gray">v1.0.0 | 国网河北超高压公司</text>
+  </view>
+
+</view>

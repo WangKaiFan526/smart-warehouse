@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">库房布局图</title>
+  <desc id="desc">根据库房简易视图绘制的平面布局图，包含大门、1号至4号货架以及3号货架对应照片中5号货架的标注。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#58b8c8"/>
+    </marker>
+    <filter id="softShadow" x="-10%" y="-20%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="850" fill="#f7f5f1"/>
+
+  <g transform="translate(125 80)">
+    <text x="475" y="-28" text-anchor="middle" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="34" font-weight="700" fill="#1f2933">库房布局图</text>
+
+    <!-- Room outline with lower-left door opening -->
+    <path d="M 0 0 H 940 V 670 H 145" fill="none" stroke="#8b623c" stroke-width="5" stroke-linecap="square"/>
+    <path d="M 0 0 V 670 H 95" fill="none" stroke="#8b623c" stroke-width="5" stroke-linecap="square"/>
+    <line x1="940" y1="670" x2="940" y2="680" stroke="#8b623c" stroke-width="5" stroke-linecap="square"/>
+
+    <!-- Interior shelves -->
+    <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="30" fill="#111827" stroke="#111827" stroke-width="4" filter="url(#softShadow)">
+      <rect x="215" y="250" width="720" height="50" fill="#ffffff"/>
+      <text x="232" y="284" stroke="none">2号货架</text>
+
+      <rect x="215" y="452" width="720" height="50" fill="#ffffff"/>
+      <text x="232" y="486" stroke="none">1号货架</text>
+
+      <rect x="225" y="12" width="720" height="50" fill="#ffffff"/>
+      <text x="242" y="47" stroke="none">3号货架（对应照片中的5号货架）</text>
+
+      <rect x="10" y="18" width="70" height="275" fill="#ffffff"/>
+      <text x="45" y="50" writing-mode="tb" glyph-orientation-vertical="0" text-anchor="start" stroke="none">4号货架</text>
+    </g>
+
+    <!-- Door and direction arrow -->
+    <g font-family="Microsoft YaHei, SimHei, Arial, sans-serif">
+      <line x1="95" y1="670" x2="145" y2="670" stroke="#f7f5f1" stroke-width="10"/>
+      <path d="M 118 795 V 715" stroke="#58b8c8" stroke-width="16" marker-end="url(#arrow)" opacity="0.72"/>
+      <path d="M 118 795 V 715" stroke="#2f8fa2" stroke-width="3" marker-end="url(#arrow)"/>
+      <text x="118" y="748" text-anchor="middle" font-size="28" fill="#111827">大门</text>
+    </g>
+  </g>
+</svg>

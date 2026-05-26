@@ -1,0 +1,31 @@
+/* 出库单列表 */
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 14rpx 24rpx;
+  margin-bottom: 16rpx;
+}
+.search-bar input { flex: 1; margin-left: 10rpx; font-size: 28rpx; }
+.create-btn {
+  color: #1a73e8;
+  font-weight: 600;
+  font-size: 28rpx;
+  padding: 8rpx 16rpx;
+}
+
+.status-tabs { white-space: nowrap; margin-bottom: 16rpx; }
+.status-tabs .tab-item {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  font-size: 26rpx;
+  color: #555;
+  background: #fff;
+  border-radius: 32rpx;
+  margin-right: 14rpx;
+}
+.status-tabs .tab-active { background: #1a73e8; color: #fff; }
+
+.order-card { padding: 24rpx; }

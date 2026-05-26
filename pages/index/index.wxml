@@ -1,0 +1,122 @@
+<!-- 首页 -->
+<view class="home-page">
+
+  <!-- 顶部搜索区 -->
+  <view class="home-header">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input
+        placeholder="搜索设备名称、型号..."
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindfocus="onSearchFocus"
+        bindblur="onSearchBlur"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- 搜索结果下拉 -->
+  <view wx:if="{{showSearchResults}}" class="search-dropdown">
+    <view wx:for="{{searchResults}}" wx:key="id" class="search-result-item" data-id="{{item.id}}" bindtap="onTapSearchResult">
+      <view class="flex-between">
+        <text class="text-bold">{{item.name}}</text>
+        <view class="badge {{item.status === 'in_stock' ? 'badge-success' : item.status === 'lent' ? 'badge-warning' : 'badge-danger'}}">{{item.status === 'in_stock' ? '在库' : item.status === 'lent' ? '借出' : '检修'}}</view>
+      </view>
+      <text class="text-sm text-gray">{{item.model}} | {{item.location}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="actions-grid">
+    <view class="action-card action-red" data-action="plans" bindtap="onTapQuickAction">
+      <view class="action-icon-wrap"><text class="action-emoji">📋</text></view>
+      <view class="action-info">
+        <text class="action-name">常用试验</text>
+        <text class="action-desc">方案一键出库</text>
+      </view>
+    </view>
+    <view class="action-card action-teal" data-action="stockin" bindtap="onTapQuickAction">
+      <view class="action-icon-wrap"><text class="action-emoji">📥</text></view>
+      <view class="action-info">
+        <text class="action-name">设备入库</text>
+        <text class="action-desc">新设备登记</text>
+      </view>
+    </view>
+    <view class="action-card action-orange" data-action="return" bindtap="onTapQuickAction">
+      <view class="action-icon-wrap"><text class="action-emoji">🔄</text></view>
+      <view class="action-info">
+        <text class="action-name">归还设备</text>
+        <text class="action-desc">出库设备归还</text>
+      </view>
+    </view>
+    <view class="action-card action-blue" data-action="warehouse" bindtap="onTapQuickAction">
+      <view class="action-icon-wrap"><text class="action-emoji">📍</text></view>
+      <view class="action-info">
+        <text class="action-name">库位导航</text>
+        <text class="action-desc">货架可视化</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常用试验方案快捷标签 -->
+  <scroll-view wx:if="{{quickPlans.length > 0}}" class="quick-plans-row" scroll-x>
+    <view
+      wx:for="{{quickPlans}}"
+      wx:key="id"
+      class="quick-plan-tag {{item.applicableCondition === '特殊工况' ? 'tag-emergency' : 'tag-normal'}}"
+      data-id="{{item.id}}"
+      bindtap="onTapQuickPlan"
+    >
+      <text wx:if="{{item.applicableCondition === '特殊工况'}}" class="tag-prefix">⚡</text>
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 今日待办 -->
+  <view class="section-header flex-between">
+    <text class="section-title">今日待办</text>
+  </view>
+  <view class="todos-row">
+    <view class="todo-card todo-warning" data-type="pendingReturn" bindtap="onTapTodo">
+      <text class="todo-num">{{todos.pendingReturn}}</text>
+      <text class="todo-text">待归还</text>
+    </view>
+    <view class="todo-card todo-primary" data-type="pendingApproval" bindtap="onTapTodo">
+      <text class="todo-num">{{todos.pendingApproval}}</text>
+      <text class="todo-text">{{approvalLabel}}</text>
+    </view>
+    <view class="todo-card todo-success" data-type="pendingCheckout" bindtap="onTapTodo">
+      <text class="todo-num">{{todos.pendingCheckout}}</text>
+      <text class="todo-text">待出库</text>
+    </view>
+  </view>
+
+  <!-- 最近动态 -->
+  <view class="section-header">
+    <text class="section-title">最近动态</text>
+  </view>
+  <view class="activities card">
+    <block wx:for="{{recentActivities}}" wx:key="id">
+      <view class="activity-item" data-id="{{item.id}}" bindtap="onTapActivity">
+        <view class="activity-left">
+          <view class="activity-dot {{item.type === 'checkout' ? 'dot-lent' : item.type === 'return' ? 'dot-return' : 'dot-apply'}}"></view>
+          <view wx:if="{{index < recentActivities.length - 1}}" class="activity-line"></view>
+        </view>
+        <view class="flex-1">
+          <text class="activity-text">{{item.text}}</text>
+          <text class="text-sm text-gray mt-4">{{item.time}}</text>
+        </view>
+        <text class="activity-arrow">›</text>
+      </view>
+    </block>
+    <view wx:if="{{recentActivities.length === 0}}" class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无操作记录</text>
+    </view>
+  </view>
+
+  <!-- 底部安全距离 -->
+  <view style="height: 32rpx;"></view>
+
+</view>

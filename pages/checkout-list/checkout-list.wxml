@@ -1,0 +1,71 @@
+<!-- 出库单列表 -->
+<view class="container">
+
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <text>🔍</text>
+    <input placeholder="搜索任务名称或出库单号..." value="{{searchKeyword}}" bindinput="onSearchInput" />
+    <text class="create-btn" bindtap="onCreateCheckout">+ 新建</text>
+  </view>
+
+  <!-- 状态Tab -->
+  <scroll-view scroll-x class="status-tabs">
+    <view
+      wx:for="{{statusTabs}}"
+      wx:key="key"
+      class="tab-item {{activeStatus === item.key ? 'tab-active' : ''}}"
+      data-status="{{item.key}}"
+      bindtap="onTapTab"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 出库单列表 -->
+  <view
+    wx:for="{{filteredOrders}}"
+    wx:key="id"
+    class="card order-card"
+    data-id="{{item.id}}"
+    bindtap="onTapOrder"
+  >
+    <view class="flex-between">
+      <view class="flex-1">
+        <text class="text-bold text-lg">{{item.taskName}}</text>
+        <view class="mt-4">
+          <view class="badge {{item.status === 'returned' ? 'badge-success' : item.status === 'pending' ? 'badge-info' : item.status === 'lent' ? 'badge-warning' : 'badge-info'}}">
+            {{item.status === 'pending' ? '待出库' : item.status === 'lent' ? '已出库' : item.status === 'partial_return' ? '部分归还' : '已归还'}}
+          </view>
+        </view>
+      </view>
+      <!-- 归还按钮 -->
+      <view
+        wx:if="{{item.status === 'lent' || item.status === 'partial_return'}}"
+        class="btn-outline btn-sm"
+        data-id="{{item.id}}"
+        catchtap="onQuickReturn"
+      >
+        归还
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="flex-between text-sm">
+      <view>
+        <text class="text-gray">方案：{{item.planName}}</text>
+      </view>
+      <text class="text-gray">{{item.scannedCount}}/{{item.totalCount}} 已确认</text>
+    </view>
+
+    <view class="flex-between text-sm mt-8">
+      <text class="text-gray">申请人：{{item.applicant}}</text>
+      <text class="text-gray">{{item.applyTime}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredOrders.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无出库记录</text>
+    <view class="btn-primary mt-24" bindtap="onCreateCheckout">新建出库单</view>
+  </view>
+
+</view>

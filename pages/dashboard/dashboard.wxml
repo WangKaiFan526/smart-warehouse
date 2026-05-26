@@ -1,0 +1,84 @@
+<!-- 数据看板 -->
+<view class="container">
+
+  <!-- 顶部 KPI 卡片行 -->
+  <view wx:if="{{stats}}" class="kpi-row">
+    <view class="kpi-card">
+      <text class="kpi-value text-primary">{{stats.totalDevices}}</text>
+      <text class="kpi-label">设备总数</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-value {{accuracyRate >= 95 ? 'text-success' : 'text-warning'}}">{{accuracyRate}}%</text>
+      <text class="kpi-label">出库准确率</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-value text-success">{{stats.inStock + '/' + stats.totalDevices}}</text>
+      <text class="kpi-label">在库率</text>
+    </view>
+    <view class="kpi-card">
+      <text class="kpi-value {{stats.calibrationDue.length > 0 ? 'text-danger' : 'text-success'}}">{{stats.calibrationDue.length}}</text>
+      <text class="kpi-label">校准到期</text>
+    </view>
+  </view>
+
+  <!-- 设备使用频率Top -->
+  <view wx:if="{{stats && deviceUsage.length > 0}}" class="section-title">设备使用频率 Top</view>
+  <view wx:if="{{stats && deviceUsage.length > 0}}" class="card">
+    <view wx:for="{{deviceUsage}}" wx:key="name" class="usage-row flex-between">
+      <view class="flex-row">
+        <text class="usage-rank {{index < 3 ? 'rank-top' : ''}}">{{index + 1}}</text>
+        <text>{{item.name}}</text>
+      </view>
+      <view class="usage-bar-wrap">
+        <view class="usage-bar" style="width: {{item.count * 4}}%;"></view>
+        <text class="usage-count ml-8">{{item.count}}次</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 校准到期预警 -->
+  <view wx:if="{{stats && calibrationDue.length > 0}}" class="section-title">校准到期预警</view>
+  <view wx:if="{{stats && calibrationDue.length > 0}}" class="card">
+    <view
+      wx:for="{{calibrationDue}}"
+      wx:key="id"
+      class="calib-item flex-between"
+      data-id="{{item.id}}"
+      bindtap="onTapCalibrationItem"
+    >
+      <view>
+        <text class="text-bold">{{item.name}}</text>
+        <text class="text-sm text-gray ml-8">{{item.model}}</text>
+      </view>
+      <view class="flex-row">
+        <view class="badge badge-danger">{{item.dueDate}}</view>
+        <text class="text-gray ml-8">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 库存预警 -->
+  <view wx:if="{{stats}}" class="section-title">库存预警</view>
+  <view wx:if="{{stats && lowStockDevices.length > 0}}" class="card">
+    <view
+      wx:for="{{lowStockDevices}}"
+      wx:key="id"
+      class="calib-item flex-between"
+      data-id="{{item.id}}"
+      bindtap="onTapCalibrationItem"
+    >
+      <view>
+        <text class="text-bold">{{item.name}}</text>
+        <text class="text-sm text-gray ml-8">{{item.model}}</text>
+      </view>
+      <view class="flex-row">
+        <view class="badge badge-warning">{{'' + (item.inStockQty || 0)}}/{{'' + (item.totalQty || 0)}}</view>
+        <text class="text-gray ml-8">›</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{stats && lowStockDevices.length === 0}}" class="card empty-state">
+    <text class="empty-text">暂无库存预警</text>
+  </view>
+
+</view>

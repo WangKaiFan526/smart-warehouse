@@ -1,0 +1,52 @@
+/* 数据看板 */
+
+/* KPI卡片 */
+.kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+.kpi-card {
+  flex: 1;
+  min-width: calc(50% - 6rpx);
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.kpi-value { font-size: 42rpx; font-weight: 700; display: block; }
+.kpi-label { font-size: 22rpx; color: #8a8a8a; display: block; margin-top: 6rpx; }
+
+.section-title { font-size: 30rpx; font-weight: 600; margin: 24rpx 0 16rpx; }
+
+/* 图表卡片 */
+.chart-card { padding: 20rpx 16rpx; }
+/* 设备使用频率 */
+.usage-row { padding: 14rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.usage-row:last-child { border-bottom: none; }
+.usage-rank {
+  width: 40rpx; height: 40rpx;
+  border-radius: 50%;
+  background: #f5f6fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 16rpx;
+}
+.rank-top { background: #fef5e7; color: #f39c12; font-weight: 700; }
+.usage-bar-wrap { flex: 1; display: flex; align-items: center; margin-left: 16rpx; }
+.usage-bar {
+  height: 12rpx;
+  background: linear-gradient(90deg, #1a73e8, #4fc3f7);
+  border-radius: 6rpx;
+  min-width: 8rpx;
+}
+.usage-count { font-size: 24rpx; color: #666; }
+
+/* 校准到期列表 */
+.calib-item { padding: 16rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.calib-item:last-child { border-bottom: none; }

@@ -1,0 +1,57 @@
+<!-- 人员管理 -->
+<view class="container">
+
+  <!-- 添加人员表单 -->
+  <view class="card form-card">
+    <view class="form-item">
+      <text class="form-label">姓名 <text class="text-danger">*</text></text>
+      <input class="form-input" placeholder="请输入姓名" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">单位/部门 <text class="text-danger">*</text></text>
+      <input class="form-input" placeholder="如：变电检修中心" value="{{form.dept}}" bindinput="onDeptInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">权限角色 <text class="text-danger">*</text></text>
+      <picker mode="selector" range="{{roleList}}" value="{{roleIndex}}" bindchange="onRoleChange">
+        <view class="form-picker {{form.role ? '' : 'picker-placeholder'}}">
+          {{roleIndex >= 0 ? roleList[roleIndex] : '请选择角色'}}
+        </view>
+      </picker>
+    </view>
+    <view class="btn-primary submit-btn" bindtap="onSubmit">
+      添加人员
+    </view>
+  </view>
+
+  <!-- 已有人员列表 -->
+  <view class="section-title">现有人员（{{users.length}}人）</view>
+  <view wx:for="{{users}}" wx:key="id" class="user-swipe-wrapper {{swipedId === item.id ? 'swiped' : ''}}">
+    <view
+      class="card user-item"
+      data-id="{{item.id}}"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+    >
+      <view class="flex-row">
+        <view class="avatar-sm">{{item.name[0]}}</view>
+        <view class="ml-16">
+          <text class="text-bold">{{item.name}}</text>
+          <text class="text-sm text-gray" style="display:block;">{{item.dept}}</text>
+        </view>
+      </view>
+      <view class="flex-row">
+        <view class="badge {{item.role === 'admin' ? 'badge-danger' : item.role === 'approver' ? 'badge-warning' : 'badge-info'}}">
+          {{item.role === 'admin' ? '管理员' : item.role === 'approver' ? '审批人' : '普通员工'}}
+        </view>
+      </view>
+    </view>
+    <view class="user-delete-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onDeleteUser">删除</view>
+  </view>
+
+  <view wx:if="{{users.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无人员</text>
+  </view>
+
+</view>

@@ -1,0 +1,33 @@
+/* 消息通知 */
+
+.notify-header {
+  margin-bottom: 16rpx;
+  padding: 0 4rpx;
+}
+
+.tab-item {
+  font-size: 28rpx;
+  color: #999;
+  margin-right: 32rpx;
+  padding-bottom: 8rpx;
+  border-bottom: 3rpx solid transparent;
+}
+.tab-active {
+  color: #333;
+  font-weight: 600;
+  border-bottom-color: #1a73e8;
+}
+
+.notify-item { padding: 20rpx 24rpx; position: relative; }
+.notify-unread { background: #f8faff; }
+
+.unread-dot {
+  width: 12rpx; height: 12rpx;
+  border-radius: 50%;
+  background: #1a73e8;
+  position: absolute;
+  left: 12rpx;
+  top: 28rpx;
+}
+
+.notify-icon { font-size: 36rpx; flex-shrink: 0; }

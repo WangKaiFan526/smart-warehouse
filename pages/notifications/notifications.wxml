@@ -1,0 +1,41 @@
+<!-- 消息通知 -->
+<view class="container">
+
+  <!-- 顶部Tab + 全部已读 -->
+  <view class="notify-header flex-between">
+    <view class="flex-row">
+      <view class="tab-item {{activeTab === 'all' ? 'tab-active' : ''}}" data-tab="all" bindtap="onTapTab">全部</view>
+      <view class="tab-item {{activeTab === 'unread' ? 'tab-active' : ''}}" data-tab="unread" bindtap="onTapTab">未读</view>
+    </view>
+    <text class="text-sm text-primary" bindtap="onMarkAllRead">全部已读</text>
+  </view>
+
+  <!-- 通知列表 -->
+  <view
+    wx:for="{{filteredNotifications}}"
+    wx:key="id"
+    class="card notify-item {{item.read ? '' : 'notify-unread'}}"
+    data-id="{{item.id}}"
+    bindtap="onTapNotification"
+  >
+    <view class="flex-between">
+      <view class="flex-row flex-1">
+        <!-- 未读标识 -->
+        <view wx:if="{{!item.read}}" class="unread-dot"></view>
+        <text class="notify-icon mr-16">{{item.type === 'approval' ? '📋' : item.type === 'return_remind' ? '⏰' : item.type === 'calibration' ? '📅' : item.type === 'low_stock' ? '📉' : '⚠️'}}</text>
+        <view class="flex-1">
+          <text class="text-bold">{{item.title}}</text>
+          <text class="text-sm text-gray mt-4" style="display:block;">{{item.content}}</text>
+          <text class="text-sm text-gray mt-4">{{item.time}}</text>
+        </view>
+      </view>
+      <text class="text-sm text-danger ml-8" data-id="{{item.id}}" catchtap="onDeleteNotification">删除</text>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredNotifications.length === 0}}" class="empty-state">
+    <text class="empty-icon">🔔</text>
+    <text class="empty-text">暂无通知</text>
+  </view>
+
+</view>

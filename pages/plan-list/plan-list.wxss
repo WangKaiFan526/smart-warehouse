@@ -1,0 +1,43 @@
+/* 试验方案列表 */
+
+.emergency-banner {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: #fff;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.section-wrap { margin-bottom: 20rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; margin-bottom: 16rpx; display: block; }
+
+.recent-scroll { white-space: nowrap; }
+.recent-card {
+  display: inline-block;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+  width: 260rpx;
+}
+.recent-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-card { padding: 24rpx; }
+.plan-name { display: block; }
+
+.btn-sm {
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}

@@ -1,0 +1,146 @@
+/* 入库管理 */
+
+/* Tab切换 */
+.tab-bar {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 12rpx;
+}
+.tab-active {
+  background: #1a73e8;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 编号预览 */
+.id-preview { padding: 20rpx 24rpx; }
+
+/* 表单 */
+.form-card { padding: 20rpx 24rpx; }
+.form-item { margin-bottom: 22rpx; }
+.form-label {
+  font-size: 28rpx;
+  color: #555;
+  display: block;
+  margin-bottom: 10rpx;
+}
+.form-input {
+  background: #f5f6fa;
+  border-radius: 12rpx;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+}
+.form-textarea {
+  background: #f5f6fa;
+  border-radius: 12rpx;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  min-height: 120rpx;
+  box-sizing: border-box;
+}
+.form-picker {
+  background: #f5f6fa;
+  border-radius: 12rpx;
+  padding: 18rpx 20rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+.picker-placeholder { color: #999; }
+
+/* 库位三选 */
+.location-pickers {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.loc-picker {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.loc-sep {
+  color: #999;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.form-row { gap: 20rpx; }
+.half-item { flex: 1; }
+
+/* 数量控制 */
+.qty-control { gap: 4rpx; }
+.qty-btn {
+  width: 52rpx; height: 52rpx;
+  border-radius: 8rpx;
+  background: #f5f6fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #333;
+}
+.qty-num {
+  width: 64rpx;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+/* 提交按钮 */
+.submit-btn {
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  margin-top: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 检修设备列表 */
+.repair-item { padding: 18rpx 24rpx; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  width: 100%;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 32rpx 28rpx;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+.modal-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 8rpx;
+}
+.modal-body { margin-bottom: 24rpx; }
+.repair-device-info {
+  background: #f5f6fa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+.modal-footer { display: flex; gap: 16rpx; }

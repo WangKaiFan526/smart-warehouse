@@ -1,0 +1,100 @@
+<!-- 新建出库单 -->
+<view class="container">
+
+  <!-- 跳转方案创建 -->
+  <view class="plan-link" bindtap="onGoToPlans">
+    <text>📖 也可以从试验方案一键创建出库单 ›</text>
+  </view>
+
+  <!-- 表单 -->
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">任务名称 <text class="text-danger">*</text></text>
+      <input class="form-input" placeholder="如：500kV辛集站#2主变应急诊断" value="{{taskName}}" bindinput="onTaskNameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">预计归还 <text class="text-danger">*</text></text>
+      <picker mode="date" value="{{expectedReturn}}" bindchange="onReturnDateChange">
+        <view class="form-picker">{{expectedReturn || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="可选" value="{{note}}" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <!-- 已选设备清单 -->
+  <view class="section-title flex-between">
+    <text>出库设备 ({{selectedDevices.length}})</text>
+    <text class="text-primary text-sm" bindtap="onOpenDevicePicker">+ 添加设备</text>
+  </view>
+
+  <view wx:for="{{selectedDevices}}" wx:key="deviceId" class="card selected-item">
+    <view class="flex-between">
+      <view class="flex-1">
+        <text class="text-bold">{{item.deviceName}}</text>
+        <text class="text-sm text-gray ml-8">{{item.model}}</text>
+      </view>
+      <text class="text-sm text-danger mr-16" bindtap="onRemoveDevice" data-index="{{index}}">移除</text>
+    </view>
+    <view class="flex-between mt-8">
+      <text class="text-sm text-gray">库存可用：{{item.maxQty}} 台</text>
+      <view class="qty-control flex-row">
+        <view class="qty-btn" data-index="{{index}}" bindtap="onDecreaseQty">−</view>
+        <text class="qty-num">{{item.qty}}</text>
+        <view class="qty-btn" data-index="{{index}}" bindtap="onIncreaseQty">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{selectedDevices.length === 0}}" class="empty-card card" bindtap="onOpenDevicePicker">
+    <text class="text-gray">点击此处添加出库设备</text>
+    <text class="text-primary mt-8">+ 选择设备</text>
+  </view>
+
+  <!-- 底部提交按钮 -->
+  <view class="submit-footer safe-bottom">
+    <view class="btn-primary flex-1 {{selectedDevices.length === 0 ? 'btn-disabled' : ''}}" bindtap="onSubmit">
+      提交出库单
+    </view>
+  </view>
+
+  <!-- ========== 设备选择弹窗 ========== -->
+  <view wx:if="{{showDevicePicker}}" class="modal-mask" bindtap="onCloseDevicePicker">
+    <view class="picker-content" catchtap="">
+      <view class="picker-header flex-between">
+        <text class="text-bold text-lg">选择设备</text>
+        <text class="modal-close" bindtap="onCloseDevicePicker">✕</text>
+      </view>
+
+      <view class="search-bar">
+        <text>🔍</text>
+        <input placeholder="搜索设备名称..." value="{{searchKeyword}}" bindinput="onDeviceSearch" />
+      </view>
+
+      <scroll-view scroll-y class="picker-list">
+        <view
+          wx:for="{{filteredAvailable}}"
+          wx:key="id"
+          class="picker-item flex-between"
+          data-device="{{item}}"
+          bindtap="onAddDevice"
+        >
+          <view>
+            <text class="text-bold">{{item.name}}</text>
+            <text class="text-sm text-gray ml-8">{{item.model}}</text>
+            <text class="text-sm text-gray" style="display:block;">📍 {{item.location}} | 在库：{{item.inStockQty}}台</text>
+          </view>
+          <text class="text-primary">添加</text>
+        </view>
+        <view wx:if="{{filteredAvailable.length === 0}}" class="empty-state">
+          <text class="empty-text">没有匹配的设备</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+</view>

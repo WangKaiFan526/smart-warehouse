@@ -1,0 +1,87 @@
+<!-- 出库单详情 -->
+<view class="container">
+
+  <!-- 进度条 -->
+  <view class="card progress-bar">
+    <view wx:for="{{progressSteps}}" wx:key="key" class="progress-step {{item.done ? 'step-done' : ''}}">
+      <view class="step-circle">{{item.done ? '✓' : index + 1}}</view>
+      <text class="step-label">{{item.label}}</text>
+      <view wx:if="{{index < progressSteps.length - 1}}" class="step-line {{item.done ? 'line-done' : ''}}"></view>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view wx:if="{{order}}" class="card">
+    <view class="flex-between">
+      <text class="text-xl text-bold">{{order.taskName}}</text>
+      <view class="badge {{order.status === 'returned' ? 'badge-success' : order.status === 'pending' && order.approver ? 'badge-info' : order.status === 'pending' ? 'badge-info' : order.status === 'lent' ? 'badge-warning' : 'badge-info'}}">
+        {{order.status === 'pending' && order.approver ? '已审批' : order.status === 'pending' ? '待出库' : order.status === 'lent' ? '已出库' : order.status === 'partial_return' ? '部分归还' : '已归还'}}
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="info-grid">
+      <view class="info-item"><text class="text-gray">试验方案</text><text>{{order.planName}}</text></view>
+      <view class="info-item"><text class="text-gray">申请人</text><text>{{order.applicant}}</text></view>
+      <view class="info-item"><text class="text-gray">审批人</text><text>{{order.approver || '待审批'}}</text></view>
+      <view class="info-item"><text class="text-gray">申请时间</text><text>{{order.applyTime}}</text></view>
+      <view wx:if="{{order.approveTime}}" class="info-item"><text class="text-gray">审批时间</text><text>{{order.approveTime}}</text></view>
+      <view wx:if="{{order.checkoutTime}}" class="info-item"><text class="text-gray">出库时间</text><text class="text-warning">{{order.checkoutTime}}</text></view>
+      <view class="info-item"><text class="text-gray">预计归还</text><text>{{order.expectedReturn}}</text></view>
+      <view wx:if="{{order.returnTime}}" class="info-item"><text class="text-gray">实际归还</text><text class="text-success">{{order.returnTime}}</text></view>
+    </view>
+  </view>
+
+  <!-- 设备清单 -->
+  <view wx:if="{{order}}" class="section-title flex-between">
+    <text>设备清单</text>
+    <text class="text-sm text-primary" bindtap="onNavToWarehouseMap">📍 查看库位</text>
+  </view>
+  <view wx:if="{{order}}" class="card">
+    <view wx:for="{{order.items}}" wx:key="deviceId" class="checkout-device-item">
+      <view class="flex-between">
+        <view class="flex-1">
+          <text class="text-bold">{{item.deviceName}}</text>
+          <text class="text-sm text-gray ml-8">{{item.model}} ×{{item.qty}}</text>
+        </view>
+        <!-- 归还状态 -->
+        <view class="flex-row">
+          <view wx:if="{{item.returned}}" class="badge badge-success">已归还</view>
+          <view wx:elif="{{item.hasDamage}}" class="badge badge-danger">已报修</view>
+          <view wx:elif="{{order.status === 'lent' || order.status === 'partial_return'}}" class="badge badge-default">未归还</view>
+        </view>
+      </view>
+      <view wx:if="{{item.hasDamage}}" class="damage-note mt-4">
+        <text class="text-sm text-danger">异常备注：{{item.damageNote || '归还时发现异常'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <!-- pending 未审批 + 审批人 → 审批 -->
+  <view wx:if="{{order && order.status === 'pending' && !order.approver && userInfo && (userInfo.role === 'approver' || userInfo.role === 'admin')}}" class="footer-actions safe-bottom">
+    <view class="btn-primary flex-1" bindtap="onApprove">审批通过</view>
+  </view>
+
+  <!-- pending 未审批 + 非审批人 → 等待 -->
+  <view wx:if="{{order && order.status === 'pending' && !order.approver && (!userInfo || (userInfo.role !== 'approver' && userInfo.role !== 'admin'))}}" class="footer-actions safe-bottom">
+    <view class="btn-outline flex-1" style="color:#999;">等待审批</view>
+  </view>
+
+  <!-- pending 已审批 → 确认出库 -->
+  <view wx:if="{{order && order.status === 'pending' && order.approver}}" class="footer-actions safe-bottom">
+    <view class="btn-primary flex-1" bindtap="onConfirmCheckoutAll">确认出库</view>
+  </view>
+
+  <!-- lent：已出库，可归还 -->
+  <view wx:if="{{order && order.status === 'lent'}}" class="footer-actions safe-bottom">
+    <view class="btn-primary flex-1" bindtap="onGoReturn">去归还</view>
+  </view>
+
+  <!-- partial_return：部分已归还，可继续归还 -->
+  <view wx:if="{{order && order.status === 'partial_return'}}" class="footer-actions safe-bottom">
+    <view class="btn-primary flex-1" bindtap="onGoReturn">去归还</view>
+  </view>
+
+</view>

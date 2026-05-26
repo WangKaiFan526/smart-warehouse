@@ -1,0 +1,146 @@
+<!-- 添加试验方案（仅管理员） -->
+<view class="container">
+
+  <!-- 基本信息表单 -->
+  <view class="card form-card">
+    <!-- 方案名称 -->
+    <view class="form-item">
+      <text class="form-label">方案名称 <text class="text-danger">*</text></text>
+      <input class="form-input" placeholder="如：变压器局放诊断试验" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 适用工况 -->
+    <view class="form-item">
+      <text class="form-label">适用工况 <text class="text-danger">*</text></text>
+      <picker mode="selector" range="{{conditionTypes}}" value="{{conditionIndex}}" bindchange="onConditionChange">
+        <view class="form-picker {{form.applicableCondition ? '' : 'picker-placeholder'}}">
+          {{form.applicableCondition || '请选择工况类型'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 操作注意事项 -->
+    <view class="form-item">
+      <text class="form-label">操作注意事项</text>
+      <textarea class="form-textarea" placeholder="如：测试前需确认设备已充分放电、接线需屏蔽接地..." value="{{form.notes}}" bindinput="onNotesInput" />
+    </view>
+  </view>
+
+  <!-- 设备清单 -->
+  <view class="section-title flex-between">
+    <text>所需设备（{{equipments.length}}）</text>
+    <view class="flex-row" style="gap: 16rpx;">
+      <text class="text-sm text-primary" bindtap="onOpenDevicePicker">选择设备</text>
+      <text class="text-sm text-primary" bindtap="onOpenCustomModal">+ 自定义</text>
+    </view>
+  </view>
+
+  <view wx:for="{{equipments}}" wx:key="deviceId" class="card selected-item">
+    <view class="flex-between">
+      <view class="flex-1">
+        <text class="text-bold">{{index + 1}}. {{item.deviceName}}</text>
+        <text class="text-sm text-gray ml-8">{{item.model}}</text>
+        <text wx:if="{{item.isCustom}}" class="text-xs text-orange ml-8">自定义</text>
+      </view>
+      <text class="text-sm text-danger" bindtap="onRemoveDevice" data-index="{{index}}">移除</text>
+    </view>
+    <view class="flex-between mt-8">
+      <view class="qty-control flex-row">
+        <view class="qty-btn" data-index="{{index}}" bindtap="onDecreaseQty">−</view>
+        <text class="qty-num">{{item.qty}}</text>
+        <view class="qty-btn" data-index="{{index}}" bindtap="onIncreaseQty">+</view>
+      </view>
+      <text class="text-sm text-gray">台</text>
+    </view>
+    <view class="mt-8">
+      <input class="form-input" placeholder="该设备在本方案中的操作备注（可选）" value="{{item.note}}" data-index="{{index}}" bindinput="onDeviceNoteInput" />
+    </view>
+  </view>
+
+  <view wx:if="{{equipments.length === 0}}" class="empty-card card">
+    <text class="text-gray">从库中选择设备或手动添加自定义设备</text>
+    <view class="flex-row mt-12" style="gap: 20rpx;">
+      <text class="text-primary" bindtap="onOpenDevicePicker">选择设备</text>
+      <text class="text-primary" bindtap="onOpenCustomModal">+ 自定义</text>
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <view class="submit-footer safe-bottom">
+    <view class="btn-primary flex-1 {{equipments.length === 0 ? 'btn-disabled' : ''}}" bindtap="onSubmit">
+      创建试验方案
+    </view>
+  </view>
+
+  <!-- ========== 设备选择弹窗（从库中选择） ========== -->
+  <view wx:if="{{showDevicePicker}}" class="modal-mask" style="padding-bottom: {{keyboardHeight}}px;" bindtap="onCloseDevicePicker">
+    <view class="picker-content" catchtap="preventClose">
+      <view class="picker-header flex-between">
+        <text class="text-bold text-lg">选择设备</text>
+        <text class="text-primary text-bold" bindtap="onCompleteDevicePicker">完成</text>
+      </view>
+
+      <view class="search-bar">
+        <text>🔍</text>
+        <input placeholder="搜索设备名称或型号..." value="{{searchKeyword}}" bindinput="onDeviceSearch" adjust-position="{{false}}" />
+      </view>
+
+      <scroll-view scroll-y class="picker-list">
+        <view class="picker-list-inner">
+          <view
+            wx:for="{{filteredAvailable}}"
+            wx:key="id"
+            class="picker-item {{item.added ? 'picker-item-added' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="onSelectDevice"
+          >
+            <text class="text-bold">{{item.name}}</text>
+            <text class="text-sm text-gray ml-8">{{item.model}}</text>
+            <text class="text-sm text-gray picker-location">📍 {{item.location}} | 在库：{{item.inStockQty}}台</text>
+          </view>
+          <view wx:if="{{filteredAvailable.length === 0}}" class="empty-state">
+            <text class="empty-text">没有匹配的设备</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ========== 自定义设备弹窗 ========== -->
+  <view wx:if="{{showCustomModal}}" class="modal-mask" style="padding-bottom: {{keyboardHeight}}px;" bindtap="onCloseCustomModal">
+    <view class="picker-content" catchtap="preventClose">
+      <view class="picker-header flex-between">
+        <text class="text-bold text-lg">添加自定义设备</text>
+        <text class="modal-close" bindtap="onCloseCustomModal">✕</text>
+      </view>
+
+      <view class="custom-form">
+        <view class="form-item">
+          <text class="form-label">设备名称 <text class="text-danger">*</text></text>
+          <input class="form-input" placeholder="如：便携式红外测温仪" value="{{customDevice.deviceName}}" bindinput="onCustomNameInput" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">型号规格</text>
+          <input class="form-input" placeholder="如：FLIR E8" value="{{customDevice.model}}" bindinput="onCustomModelInput" />
+        </view>
+        <view class="form-item">
+          <text class="form-label">数量</text>
+          <view class="qty-control flex-row">
+            <view class="qty-btn" bindtap="onCustomQtyDecrease">−</view>
+            <text class="qty-num">{{customDevice.qty}}</text>
+            <view class="qty-btn" bindtap="onCustomQtyIncrease">+</view>
+          </view>
+        </view>
+        <view class="form-item">
+          <text class="form-label">操作备注</text>
+          <input class="form-input" placeholder="可选" value="{{customDevice.note}}" bindinput="onCustomNoteInput" />
+        </view>
+      </view>
+
+      <view class="custom-footer">
+        <view class="btn-primary" bindtap="onConfirmCustomDevice">确认添加</view>
+      </view>
+    </view>
+  </view>
+
+</view>

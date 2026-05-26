@@ -1,0 +1,122 @@
+<!-- 编辑设备信息 -->
+<view class="container">
+
+  <view class="card form-card">
+    <!-- 设备名称 -->
+    <view class="form-item">
+      <text class="form-label">设备名称 <text class="text-danger">*</text></text>
+      <input class="form-input" value="{{form.name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 型号 -->
+    <view class="form-item">
+      <text class="form-label">型号规格 <text class="text-danger">*</text></text>
+      <input class="form-input" value="{{form.model}}" bindinput="onModelInput" />
+    </view>
+
+    <!-- 分类 -->
+    <view class="form-item">
+      <text class="form-label">设备分类 <text class="text-danger">*</text></text>
+      <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="form-picker {{form.category ? '' : 'picker-placeholder'}}">
+          {{form.category || '请选择分类'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 厂家 -->
+    <view class="form-item">
+      <text class="form-label">生产厂家 <text class="text-danger">*</text></text>
+      <input class="form-input" value="{{form.manufacturer}}" bindinput="onManufacturerInput" />
+    </view>
+
+    <!-- 出厂编号 -->
+    <view class="form-item">
+      <text class="form-label">出厂编号 <text class="text-danger">*</text></text>
+      <input class="form-input" value="{{form.serialNo}}" bindinput="onSerialNoInput" />
+    </view>
+
+    <!-- 仪器来源 -->
+    <view class="form-item">
+      <text class="form-label">仪器来源</text>
+      <input class="form-input" placeholder="如：采购、调拨、赠送等" value="{{form.source}}" bindinput="onSourceInput" />
+    </view>
+
+    <!-- 购入日期 + 校准有效期 -->
+    <view class="form-row flex-between">
+      <view class="form-item half-item">
+        <text class="form-label">购入日期</text>
+        <picker mode="date" value="{{form.purchaseDate}}" bindchange="onPurchaseDateChange">
+          <view class="form-picker {{form.purchaseDate ? '' : 'picker-placeholder'}}">
+            {{form.purchaseDate || '选择日期'}}
+          </view>
+        </picker>
+      </view>
+      <view class="form-item half-item">
+        <text class="form-label">校准有效期</text>
+        <picker mode="date" value="{{form.calibrationDue}}" bindchange="onCalibrationDueChange">
+          <view class="form-picker {{form.calibrationDue ? '' : 'picker-placeholder'}}">
+            {{form.calibrationDue || '无需校准'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 存放位置 -->
+    <view class="form-item">
+      <text class="form-label">存放库位 <text class="text-danger">*</text></text>
+      <view class="location-pickers">
+        <picker mode="selector" range="{{shelfList}}" value="{{shelfIndex}}" bindchange="onShelfChange">
+          <view class="form-picker loc-picker {{shelfIndex >= 0 ? '' : 'picker-placeholder'}}">
+            {{shelfIndex >= 0 ? shelfList[shelfIndex] : '货架'}}
+          </view>
+        </picker>
+        <text class="loc-sep">-</text>
+        <picker mode="selector" range="{{layerList}}" value="{{layerIndex}}" bindchange="onLayerChange">
+          <view class="form-picker loc-picker {{layerIndex >= 0 ? '' : 'picker-placeholder'}}">
+            {{layerIndex >= 0 ? layerList[layerIndex] : '层'}}
+          </view>
+        </picker>
+        <text class="loc-sep">-</text>
+        <picker mode="selector" range="{{slotList}}" value="{{slotIndex}}" bindchange="onSlotChange">
+          <view class="form-picker loc-picker {{slotIndex >= 0 ? '' : 'picker-placeholder'}}">
+            {{slotIndex >= 0 ? slotList[slotIndex] : '位'}}
+          </view>
+        </picker>
+      </view>
+
+    </view>
+
+    <!-- 库存数量 + 安全库存 -->
+    <view class="form-row flex-between">
+      <view class="form-item half-item">
+        <text class="form-label">库存数量</text>
+        <view class="qty-control flex-row">
+          <view class="qty-btn" bindtap="onTotalMinus">−</view>
+          <text class="qty-num">{{form.totalQty}}</text>
+          <view class="qty-btn" bindtap="onTotalPlus">+</view>
+        </view>
+      </view>
+      <view class="form-item half-item">
+        <text class="form-label">安全库存</text>
+        <view class="qty-control flex-row">
+          <view class="qty-btn" bindtap="onSafetyMinus">−</view>
+          <text class="qty-num">{{form.safetyStock}}</text>
+          <view class="qty-btn" bindtap="onSafetyPlus">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <input class="form-input" placeholder="可选" value="{{form.note}}" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-btn btn-primary" bindtap="onSubmit">
+    保存修改
+  </view>
+
+</view>

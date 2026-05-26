@@ -1,0 +1,228 @@
+/* 首页 */
+
+.home-page {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+/* ========== 顶部 ========== */
+.home-header {
+  background: linear-gradient(180deg, #1a73e8 0%, #1557b0 100%);
+  padding: 24rpx 28rpx 28rpx;
+  border-radius: 0 0 32rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.home-header .search-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.35);
+  border-radius: 32rpx;
+  padding: 16rpx 24rpx;
+  flex: 1;
+  margin-bottom: 0;
+}
+.home-header .search-icon { color: rgba(255,255,255,0.7); margin-right: 10rpx; font-size: 28rpx; }
+.home-header .search-bar input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #fff;
+  background: transparent;
+}
+.home-header .search-bar input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* ========== 搜索结果 ========== */
+.search-dropdown {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: -8rpx 24rpx 0;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.1);
+  max-height: 400rpx;
+  overflow-y: auto;
+  position: relative;
+  z-index: 10;
+}
+.search-result-item {
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.search-result-item:last-child { border-bottom: none; }
+
+/* ========== 快捷入口网格 ========== */
+.actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  padding: 24rpx;
+}
+.action-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  position: relative;
+  overflow: hidden;
+}
+.action-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 6rpx; height: 100%;
+  border-radius: 3rpx 0 0 3rpx;
+}
+.action-red::before { background: #e74c3c; }
+.action-teal::before { background: #009688; }
+.action-orange::before { background: #f39c12; }
+.action-green::before { background: #27ae60; }
+.action-blue::before { background: #1a73e8; }
+
+.action-icon-wrap {
+  width: 80rpx; height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.06);
+}
+.action-red .action-icon-wrap { background: #fdedec; }
+.action-teal .action-icon-wrap { background: #e0f2f1; }
+.action-orange .action-icon-wrap { background: #fef5e7; }
+.action-green .action-icon-wrap { background: #e8f8ef; }
+.action-blue .action-icon-wrap { background: #e8f0fe; }
+.action-emoji { font-size: 40rpx; }
+
+.action-info {
+  flex: 1;
+}
+.action-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #222;
+  display: block;
+  margin-bottom: 4rpx;
+}
+.action-desc {
+  font-size: 22rpx;
+  color: #999;
+  display: block;
+}
+
+/* ========== 常用方案快捷标签 ========== */
+.quick-plans-row {
+  padding: 0 24rpx 20rpx;
+  white-space: nowrap;
+}
+.quick-plan-tag {
+  display: inline-block;
+  padding: 14rpx 24rpx;
+  border-radius: 32rpx;
+  margin-right: 14rpx;
+  font-size: 26rpx;
+}
+.tag-emergency {
+  background: #ffebee;
+  color: #c0392b;
+  border: 2rpx solid #e74c3c;
+}
+.tag-normal {
+  background: #e8f0fe;
+  color: #1a73e8;
+  border: 2rpx solid #1a73e8;
+}
+.tag-prefix {
+  margin-right: 4rpx;
+}
+
+/* ========== 待办 ========== */
+.section-header {
+  padding: 0 28rpx;
+  margin-bottom: 14rpx;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+}
+
+.todos-row {
+  display: flex;
+  gap: 14rpx;
+  padding: 0 24rpx;
+  margin-bottom: 24rpx;
+}
+.todo-card {
+  flex: 1;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+}
+.todo-warning { background: #fff8e1; }
+.todo-primary { background: #e3f0ff; }
+.todo-success { background: #e8f8ef; }
+
+.todo-num {
+  font-size: 48rpx;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+  margin-bottom: 6rpx;
+}
+.todo-warning .todo-num { color: #f57c00; }
+.todo-primary .todo-num { color: #1a73e8; }
+.todo-success .todo-num { color: #27ae60; }
+.todo-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* ========== 最近动态 ========== */
+.activities {
+  margin: 0 24rpx;
+  padding: 8rpx 20rpx;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+}
+.activity-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+.activity-dot {
+  width: 8rpx;
+  height: 80rpx;
+  border-radius: 4rpx;
+  flex-shrink: 0;
+}
+.dot-lent { background: #f57c00; }
+.dot-return { background: #27ae60; }
+.dot-apply { background: #1a73e8; }
+.activity-line {
+  width: 2rpx;
+  flex: 1;
+  background: #eee;
+  margin-top: 6rpx;
+  min-height: 24rpx;
+}
+.activity-text {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  line-height: 1.5;
+}
+.activity-arrow {
+  color: #999;
+  align-self: center;
+  font-size: 28rpx;
+}

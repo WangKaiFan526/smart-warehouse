@@ -1,0 +1,74 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/plan-list/plan-list",
+    "pages/plan-detail/plan-detail",
+    "pages/inventory/inventory",
+    "pages/device-detail/device-detail",
+    "pages/checkout-list/checkout-list",
+    "pages/checkout-detail/checkout-detail",
+    "pages/checkout-create/checkout-create",
+    "pages/return/return",
+    "pages/stock-in/stock-in",
+    "pages/warehouse-map/warehouse-map",
+    "pages/dashboard/dashboard",
+    "pages/profile/profile",
+    "pages/notifications/notifications",
+    "pages/device-edit/device-edit",
+    "pages/user-manage/user-manage",
+    "pages/plan-create/plan-create"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a73e8",
+    "navigationBarTitleText": "智慧库房",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6fa"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#1a73e8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/inventory/inventory",
+        "text": "库存",
+        "iconPath": "images/tab-inventory.png",
+        "selectedIconPath": "images/tab-inventory-active.png"
+      },
+      {
+        "pagePath": "pages/checkout-list/checkout-list",
+        "text": "出库",
+        "iconPath": "images/tab-checkout.png",
+        "selectedIconPath": "images/tab-checkout-active.png"
+      },
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "看板",
+        "iconPath": "images/tab-dashboard.png",
+        "selectedIconPath": "images/tab-dashboard-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录设备操作位置"
+    }
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

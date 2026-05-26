@@ -1,0 +1,149 @@
+/* 添加试验方案 */
+
+/* 表单 */
+.form-item { margin-bottom: 22rpx; }
+.form-label {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #555;
+  display: block;
+  margin-bottom: 10rpx;
+}
+.form-input {
+  width: 100%;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+}
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  line-height: 1.4;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+.form-picker {
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  line-height: 1.4;
+  background: #fafafa;
+}
+.picker-placeholder { color: #999; }
+
+/* 区域标题 */
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #222;
+  padding: 16rpx 0;
+}
+
+/* 已选设备 */
+.selected-item { margin-bottom: 16rpx; }
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 24rpx;
+  border: 2rpx dashed #ddd;
+  background: #fafafa;
+}
+.text-orange { color: #f39c12; font-size: 22rpx; }
+.text-xs { font-size: 22rpx; }
+
+.empty-card .mt-12 { margin-top: 12rpx; }
+
+/* 自定义设备弹窗 */
+.custom-form {
+  padding: 0 24rpx;
+}
+.custom-footer {
+  padding: 24rpx;
+}
+.custom-footer .btn-primary {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+}
+
+/* 数量控件 */
+.qty-control { gap: 4rpx; }
+.qty-btn {
+  width: 48rpx; height: 48rpx;
+  border-radius: 8rpx;
+  background: #f0f0f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #555;
+}
+.qty-num {
+  width: 64rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 设备选择弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+}
+.picker-content {
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  width: 100%;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+.picker-header {
+  padding: 28rpx 24rpx 16rpx;
+}
+.modal-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 0 8rpx;
+}
+.picker-list {
+  flex: 1;
+}
+.picker-list-inner {
+  padding: 0 24rpx 48rpx;
+}
+.picker-item {
+  padding: 24rpx 16rpx;
+  margin-bottom: 12rpx;
+  border-radius: 8rpx;
+}
+.picker-item-added {
+  background: #e8f0fe;
+}
+.picker-item:last-child { margin-bottom: 0; }
+.picker-location {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 提交按钮 */
+.submit-footer {
+  padding: 24rpx 0;
+  display: flex;
+}

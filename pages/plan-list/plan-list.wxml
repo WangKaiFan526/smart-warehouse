@@ -1,0 +1,63 @@
+<!-- 试验方案列表 -->
+<view class="container">
+
+  <!-- 页面标题 -->
+  <view wx:if="{{mode === 'emergency'}}" class="emergency-banner">
+    <text>⚡ 应急出库模式 — 仅显示特殊工况方案</text>
+  </view>
+
+  <!-- 最近使用 -->
+  <view wx:if="{{recentPlans.length > 0 && mode !== 'emergency'}}" class="section-wrap">
+    <text class="section-title">最近使用</text>
+    <scroll-view scroll-x class="recent-scroll">
+      <view
+        wx:for="{{recentPlans}}"
+        wx:key="id"
+        class="recent-card"
+        data-id="{{item.id}}"
+        bindtap="onTapPlan"
+      >
+        <text class="recent-name">{{item.name}}</text>
+        <text class="text-sm text-gray">{{item.category}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 方案列表 -->
+  <view wx:for="{{filteredPlans}}" wx:key="id" class="plan-card card">
+    <view class="plan-header flex-between">
+      <view class="flex-1">
+        <text class="plan-name text-bold text-lg">{{item.name}}</text>
+        <view class="mt-8">
+          <view class="badge {{item.applicableCondition === '特殊工况' ? 'badge-danger' : 'badge-info'}}">{{item.applicableCondition}}</view>
+          <view wx:if="{{item.category}}" class="badge badge-default ml-8">{{item.category}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <view class="flex-between">
+      <view class="flex-row">
+        <text class="text-gray">所需设备：</text>
+        <text class="text-bold text-primary">{{item.equipments.length}} 种</text>
+      </view>
+      <view class="flex-row">
+        <view class="btn-outline btn-sm mr-8" data-id="{{item.id}}" bindtap="onTapPlan">查看清单</view>
+        <view class="btn-primary btn-sm mr-8" data-id="{{item.id}}" bindtap="onQuickCheckout">一键出库</view>
+        <view wx:if="{{isAdmin}}" class="btn-danger btn-sm" data-id="{{item.id}}" catchtap="onDeletePlan">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredPlans.length === 0}}" class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无该分类的试验方案</text>
+  </view>
+
+  <!-- 管理员：新增方案入口 -->
+  <view wx:if="{{isAdmin}}" class="submit-footer safe-bottom">
+    <view class="btn-primary flex-1" bindtap="onAddPlan">+ 添加试验方案</view>
+  </view>
+
+</view>

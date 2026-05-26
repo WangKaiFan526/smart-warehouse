@@ -1,0 +1,105 @@
+<!-- 个人中心 -->
+<view class="container">
+
+  <!-- 用户信息卡片 -->
+  <view wx:if="{{userInfo}}" class="card user-card">
+    <view class="flex-row">
+      <view class="avatar">{{userInfo.name[0]}}</view>
+      <view class="ml-16 flex-1">
+        <text class="text-xl text-bold">{{userInfo.name}}</text>
+        <text class="text-sm text-gray" style="display:block;">{{userInfo.dept}}</text>
+        <view class="mt-4">
+          <view class="badge {{userInfo.role === 'admin' ? 'badge-danger' : userInfo.role === 'approver' ? 'badge-warning' : 'badge-info'}}">
+            {{userInfo.role === 'admin' ? '管理员' : userInfo.role === 'approver' ? '审批人' : '普通员工'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录 -->
+  <view wx:else class="card user-card" bindtap="onLogin">
+    <view class="flex-row">
+      <view class="avatar" style="background:#ccc;">?</view>
+      <view class="ml-16">
+        <text class="text-lg text-gray">点击登录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <text class="menu-title">功能</text>
+    <view class="card menu-list">
+      <view class="menu-item flex-between" bindtap="onMyCheckouts">
+        <view class="flex-row">
+          <text class="menu-icon">📦</text>
+          <text>我的出库记录</text>
+        </view>
+        <text class="text-gray">›</text>
+      </view>
+      <view wx:if="{{userInfo && userInfo.role === 'admin'}}" class="menu-item flex-between" bindtap="onUserManage">
+        <view class="flex-row">
+          <text class="menu-icon">👥</text>
+          <text>人员管理</text>
+        </view>
+        <text class="text-gray">›</text>
+      </view>
+      <view wx:if="{{userInfo && (userInfo.role === 'admin' || userInfo.role === 'approver')}}" class="menu-item flex-between" bindtap="onPlanManage">
+        <view class="flex-row">
+          <text class="menu-icon">📋</text>
+          <text>试验方案</text>
+        </view>
+        <text class="text-gray">›</text>
+      </view>
+      <view wx:if="{{userInfo}}" class="menu-item flex-between" bindtap="onExportLedger">
+        <view class="flex-row">
+          <text class="menu-icon">📊</text>
+          <text>导出仓库台账</text>
+        </view>
+        <text class="text-gray">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出完成后的分享入口 -->
+  <view wx:if="{{shareReady}}" class="menu-section">
+    <text class="menu-title">文件已生成</text>
+    <view class="card menu-list">
+      <view class="menu-item flex-between share-btn" bindtap="onTapShareFile">
+        <view class="flex-row">
+          <text class="menu-icon">📤</text>
+          <text>{{shareFileName}}</text>
+        </view>
+        <text class="text-primary">点击分享</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="menu-section">
+    <text class="menu-title">设置</text>
+    <view class="card menu-list">
+      <view class="menu-item flex-between" bindtap="onClearCache">
+        <view class="flex-row">
+          <text class="menu-icon">🗑️</text>
+          <text>清除缓存</text>
+        </view>
+        <text class="text-gray">›</text>
+      </view>
+      <view class="menu-item flex-between" bindtap="onAbout">
+        <view class="flex-row">
+          <text class="menu-icon">ℹ️</text>
+          <text>关于</text>
+        </view>
+        <text class="text-gray">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view wx:if="{{userInfo}}" class="logout-btn btn-danger" bindtap="onLogout">
+    退出登录
+  </view>
+
+</view>

@@ -1,0 +1,112 @@
+<!-- 设备详情 -->
+<view class="container">
+
+  <!-- 设备头部信息 -->
+  <view class="card device-header">
+    <view class="flex-1">
+      <text class="text-xl text-bold">{{device.name}}</text>
+      <view class="mt-8 flex-row">
+        <view class="badge {{device.status === 'in_stock' ? 'badge-success' : device.status === 'lent' ? 'badge-warning' : 'badge-danger'}}">{{device.status === 'in_stock' ? '在库' : device.status === 'lent' ? '借出' : '检修'}}</view>
+        <text class="text-sm text-gray ml-16">{{device.model}}</text>
+      </view>
+    </view>
+
+    <!-- 库存量 -->
+    <view class="stock-info mt-16 flex-between">
+      <view class="flex-row">
+        <text class="text-sm text-gray">在库数量：</text>
+        <text class="text-bold {{device.inStockQty <= device.safetyStock ? 'text-danger' : 'text-success'}} text-lg">{{device.inStockQty}}</text>
+        <text class="text-sm text-gray"> / {{device.totalQty}}</text>
+      </view>
+      <view class="flex-row">
+        <text class="text-sm text-gray">借出：{{device.lentQty}} | 检修：{{device.maintenanceQty}}</text>
+      </view>
+    </view>
+
+    <view class="mt-8 flex-between">
+      <text class="text-sm text-gray">📍 存放位置：{{device.location}}</text>
+      <text class="text-sm text-primary" bindtap="onViewLocation">查看库位 ›</text>
+    </view>
+  </view>
+
+  <!-- 校准警告 -->
+  <view wx:if="{{calibrationWarning}}" class="calibration-warning {{calibrationWarning.indexOf('过期') >= 0 ? 'calib-danger' : 'calib-warning'}}">
+    <text>{{calibrationWarning.indexOf('过期') >= 0 ? '🚨' : '⚠️'}} {{calibrationWarning}}</text>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="section-title">基本信息</view>
+  <view class="card info-card">
+    <view class="info-row flex-between">
+      <text class="text-gray">设备编号</text>
+      <view class="flex-row">
+        <text>{{device.id}}</text>
+        <text class="text-sm text-primary ml-8" bindtap="onCopyId">复制</text>
+      </view>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">型号规格</text>
+      <text>{{device.model}}</text>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">设备分类</text>
+      <text>{{device.category}}</text>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">生产厂家</text>
+      <text>{{device.manufacturer}}</text>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">购入日期</text>
+      <text>{{device.purchaseDate}}</text>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">校准有效期</text>
+      <text class="{{calibrationWarning ? 'text-danger' : ''}}">{{device.calibrationDue || '无需校准'}}</text>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">安全库存</text>
+      <text>{{device.safetyStock}} 台</text>
+    </view>
+    <view wx:if="{{device.note}}" class="info-row flex-between">
+      <text class="text-gray">备注</text>
+      <text>{{device.note}}</text>
+    </view>
+  </view>
+
+  <!-- 借还记录 -->
+  <view class="section-title">借还记录</view>
+  <view class="card history-card">
+    <block wx:for="{{borrowHistory}}" wx:key="*this">
+      <view class="history-item">
+        <view class="history-dot {{item.type === 'checkout' ? 'dot-lent' : 'dot-return'}}"></view>
+        <view class="flex-1 ml-16">
+          <text class="text-bold">{{item.text}}</text>
+          <text class="text-sm text-gray ml-8">{{item.task}}</text>
+          <text class="text-sm text-gray" style="display:block;">{{item.time}}</text>
+        </view>
+      </view>
+      <view wx:if="{{index < borrowHistory.length - 1}}" class="divider"></view>
+    </block>
+    <view wx:if="{{borrowHistory.length === 0}}" class="empty-state">
+      <text class="empty-text">暂无借还记录</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer-actions safe-bottom">
+    <block wx:if="{{device.status === 'in_stock'}}">
+      <view class="btn-outline flex-1" bindtap="onEdit">编辑信息</view>
+      <view class="btn-primary flex-1" bindtap="onApplyCheckout">申请出库</view>
+    </block>
+    <block wx:elif="{{device.status === 'lent'}}">
+      <view class="btn-outline flex-1" bindtap="onEdit">编辑信息</view>
+      <view class="btn-primary flex-1" bindtap="onReturn">归还</view>
+    </block>
+    <block wx:else>
+      <view class="btn-outline flex-1" bindtap="onEdit">编辑信息</view>
+      <view class="btn-disabled flex-1">检修中</view>
+    </block>
+  </view>
+
+</view>
